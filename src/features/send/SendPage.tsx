@@ -95,11 +95,12 @@ export default function SendPage({ username }: SendPageProps) {
 
   if (!isConfigured()) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-        <h1 className="page-title">Ask</h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-grey">
-          Ask is not set up yet. The site owner needs to add the Firebase
-          details before anyone can send a message.
+      <main className="mx-auto max-w-[480px] px-6 py-20 sm:py-28">
+        <p className="eyebrow">Ask</p>
+        <h1 className="page-title mt-5">Ask is not ready yet</h1>
+        <p className="lead mt-5">
+          The site owner needs to add the Firebase details before anyone can
+          send a message.
         </p>
       </main>
     )
@@ -107,7 +108,7 @@ export default function SendPage({ username }: SendPageProps) {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
+      <main className="mx-auto max-w-[480px] px-6 py-20 sm:py-28">
         <p className="text-[17px] text-grey">Loading</p>
       </main>
     )
@@ -115,12 +116,13 @@ export default function SendPage({ username }: SendPageProps) {
 
   if (notFound) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-        <h1 className="page-title">This link does not exist yet</h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-grey">
+      <main className="mx-auto max-w-[480px] px-6 py-20 sm:py-28">
+        <p className="eyebrow">No link here</p>
+        <h1 className="page-title mt-5">This link does not exist yet</h1>
+        <p className="lead mt-5">
           Check the spelling of the username, or ask the person for a fresh link.
         </p>
-        <a href="/" className="btn-primary mt-10">
+        <a href="/" className="btn-primary mt-12">
           Create your own link
         </a>
       </main>
@@ -129,13 +131,14 @@ export default function SendPage({ username }: SendPageProps) {
 
   if (sent) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 text-center sm:py-24">
-        <h1 className="page-title">Sent. Thank you.</h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-grey">
+      <main className="mx-auto max-w-[480px] px-6 py-20 text-center sm:py-28">
+        <p className="eyebrow">Sent</p>
+        <h1 className="page-title mt-5">Sent. Thank you.</h1>
+        <p className="lead mt-5">
           Your message was sent anonymously. {username} will see it in their
           inbox.
         </p>
-        <a href="/" className="btn-primary mt-10">
+        <a href="/" className="btn-primary mt-12">
           Create your own link
         </a>
         {cooldown > 0 && (
@@ -148,13 +151,14 @@ export default function SendPage({ username }: SendPageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-      <h1 className="page-title">Ask {username} anything</h1>
-      <p className="mt-4 text-[17px] leading-relaxed text-grey">
+    <main className="mx-auto max-w-[480px] px-6 py-20 sm:py-28">
+      <p className="eyebrow">Anonymous</p>
+      <h1 className="page-title mt-5">Ask {username} anything</h1>
+      <p className="lead mt-5">
         Your name is never shown. Write honestly, and keep it kind.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+      <form onSubmit={handleSubmit} className="mt-12 space-y-8">
         <div>
           <label className="label" htmlFor="message">
             Your message
@@ -183,7 +187,7 @@ export default function SendPage({ username }: SendPageProps) {
         <button type="submit" disabled={busy} className="btn-primary">
           {busy ? 'Sending' : 'Send anonymously'}
         </button>
-        <p className="text-center text-[15px] text-grey">
+        <p className="text-center text-[15px] leading-relaxed text-grey">
           One message every 30 seconds. Abusive messages are blocked.
         </p>
       </form>

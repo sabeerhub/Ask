@@ -6,11 +6,11 @@ type HeaderProps = {
 export default function Header({ signedIn, onSignOut }: HeaderProps) {
   return (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto flex h-16 max-w-[720px] items-center justify-between px-6">
+      <div className="mx-auto flex h-16 max-w-[800px] items-center justify-between px-6">
         <a href="/" aria-label="Ask home">
-          <img src="/ask-wordmark.svg" alt="Ask" className="h-7 w-auto" />
+          <img src="/ask-wordmark.svg" alt="Ask" className="h-8 w-auto" />
         </a>
-        <nav className="flex items-center gap-6 text-[15px]">
+        <nav className="flex items-center gap-8 text-[15px]">
           <a href="/" className="text-grey hover:text-ink">
             Home
           </a>

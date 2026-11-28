@@ -60,9 +60,10 @@ export default function App() {
       <Header signedIn={user !== null} onSignOut={() => void handleSignOut()} />
       {page}
       <footer className="border-t border-line">
-        <p className="mx-auto max-w-[720px] px-6 py-8 text-[15px] text-grey">
-          Ask. Honest questions, no names.
-        </p>
+        <div className="mx-auto flex max-w-[800px] flex-col gap-2 px-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[15px] font-semibold tracking-tight text-ink">Ask</p>
+          <p className="text-[15px] text-grey">Honest questions, no names.</p>
+        </div>
       </footer>
     </div>
   )

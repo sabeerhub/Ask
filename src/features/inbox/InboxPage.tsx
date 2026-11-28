@@ -255,20 +255,21 @@ export default function InboxPage({ userId }: InboxPageProps) {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-        <p className="text-[17px] text-grey">Loading your inbox</p>
+      <main className="mx-auto max-w-[640px] px-6 py-20 sm:py-28">
+        <p className="lead">Loading your inbox</p>
       </main>
     )
   }
 
   if (profile === null) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-        <h1 className="page-title">Pick a username first</h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-grey">
+      <main className="mx-auto max-w-[640px] px-6 py-20 sm:py-28">
+        <p className="eyebrow">Inbox</p>
+        <h1 className="page-title mt-5">Pick a username first</h1>
+        <p className="lead mt-5">
           You need a username before you can open your inbox.
         </p>
-        <a href="/claim" className="btn-primary mt-10">
+        <a href="/claim" className="btn-primary mt-12">
           Pick my username
         </a>
       </main>
@@ -283,7 +284,7 @@ export default function InboxPage({ userId }: InboxPageProps) {
 
   if (selected !== null) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
+      <main className="mx-auto max-w-[640px] px-6 py-20 sm:py-28">
         <button
           type="button"
           onClick={closeMessage}
@@ -292,10 +293,10 @@ export default function InboxPage({ userId }: InboxPageProps) {
           Back to inbox
         </button>
 
-        <p className="mt-10 text-[15px] text-grey">
+        <p className="eyebrow mt-12">
           Anonymous, {formatDate(selected.created_at)}
         </p>
-        <p className="mt-4 whitespace-pre-wrap text-[22px] font-medium leading-snug text-ink">
+        <p className="mt-5 whitespace-pre-wrap text-[28px] font-bold leading-snug tracking-tight text-ink">
           {selected.body}
         </p>
 
@@ -318,7 +319,7 @@ export default function InboxPage({ userId }: InboxPageProps) {
           </button>
         </div>
 
-        <section className="mt-12 border-t border-line pt-10">
+        <section className="mt-14 border-t border-line pt-12">
           {selected.reply === null || replyOpen ? (
             <>
               <label className="label" htmlFor="reply">
@@ -361,8 +362,8 @@ export default function InboxPage({ userId }: InboxPageProps) {
             </>
           ) : (
             <>
-              <p className="text-[15px] text-grey">Your reply</p>
-              <p className="mt-3 whitespace-pre-wrap text-[17px] font-medium leading-relaxed text-violet">
+              <p className="eyebrow">Your reply</p>
+              <p className="mt-4 whitespace-pre-wrap text-[20px] font-semibold leading-relaxed tracking-tight text-violet">
                 {selected.reply}
               </p>
               <button
@@ -380,9 +381,10 @@ export default function InboxPage({ userId }: InboxPageProps) {
         </section>
 
         {selected.reply !== null && !replyOpen && (
-          <section className="mt-12 border-t border-line pt-10">
-            <h2 className="section-title">Share</h2>
-            <p className="mt-3 text-[17px] leading-relaxed text-grey">
+          <section className="mt-14 border-t border-line pt-12">
+            <p className="eyebrow">Share</p>
+            <h2 className="section-title mt-4">Share your reply</h2>
+            <p className="body-text mt-3">
               Share your reply as a card.
             </p>
             {!shareOpen ? (
@@ -461,17 +463,18 @@ export default function InboxPage({ userId }: InboxPageProps) {
   }
 
   return (
-    <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-      <h1 className="page-title">Your inbox</h1>
-      <p className="mt-4 text-[17px] leading-relaxed text-grey">
+    <main className="mx-auto max-w-[640px] px-6 py-20 sm:py-28">
+      <p className="eyebrow">Inbox</p>
+      <h1 className="page-title mt-5">Your inbox</h1>
+      <p className="lead mt-5">
         {messages.length === 0
           ? 'No messages yet. Share your link to get your first question.'
           : `${unreadCount} unread of ${messages.length} messages.`}
       </p>
 
-      <section className="mt-12 border-t border-line pt-10">
-        <h2 className="section-title">Your link</h2>
-        <p className="mt-4 break-all text-[17px] font-medium text-violet">{link}</p>
+      <section className="mt-14 border-t border-line pt-12">
+        <p className="eyebrow">Your link</p>
+        <p className="mt-5 break-all text-[20px] font-semibold tracking-tight text-violet">{link}</p>
         <button
           type="button"
           onClick={() => void copyLink()}
@@ -510,8 +513,9 @@ export default function InboxPage({ userId }: InboxPageProps) {
         </p>
       )}
 
-      <section className="mt-12 border-t border-line pt-10">
-        <h2 className="section-title">Messages</h2>
+      <section className="mt-14 border-t border-line pt-12">
+        <p className="eyebrow">Messages</p>
+        <h2 className="section-title mt-4">Messages</h2>
         {messages.length === 0 ? (
           <p className="py-12 text-center text-[17px] leading-relaxed text-grey">
             Nothing here yet. Your questions will show up here, newest first.
@@ -523,7 +527,7 @@ export default function InboxPage({ userId }: InboxPageProps) {
                 key={message.id}
                 type="button"
                 onClick={() => openMessage(message)}
-                className="flex w-full gap-3 border-b border-line py-5 text-left"
+                className="flex w-full gap-4 border-b border-line py-6 text-left"
               >
                 {!message.is_read ? (
                   <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-violet" aria-label="Unread" />
@@ -531,10 +535,10 @@ export default function InboxPage({ userId }: InboxPageProps) {
                   <span className="mt-2 h-2 w-2 shrink-0" />
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[17px] leading-snug text-ink">
+                  <span className="block text-[19px] font-medium leading-snug tracking-tight text-ink">
                     {message.body}
                   </span>
-                  <span className="mt-2 block text-[15px] text-grey">
+                  <span className="mt-2 block text-[14px] text-grey">
                     {formatDate(message.created_at)}
                     {message.reply !== null ? '  Replied' : ''}
                   </span>

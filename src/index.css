@@ -6,7 +6,7 @@
   --color-cloud: #f5f3ff;
   --color-grey: #71717a;
   --color-line: #ebe9f2;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 html {
@@ -18,12 +18,75 @@ body {
   color: #131022;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 ::selection {
   background-color: #6b4dff;
   color: #ffffff;
+}
+
+/* Type scale. Apple level means the headline does the work: huge, tight,
+   one idea at a time, then quiet grey text underneath. No decoration. */
+.hero-title {
+  font-size: clamp(40px, 9vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: #131022;
+}
+
+.hero-title .soft {
+  color: #71717a;
+  font-weight: 700;
+}
+
+.eyebrow {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6b4dff;
+}
+
+.lead {
+  font-size: 21px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: #71717a;
+}
+
+.page-title {
+  font-size: clamp(32px, 7vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: #131022;
+}
+
+.section-title {
+  font-size: clamp(24px, 5vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #131022;
+}
+
+.body-text {
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  color: #71717a;
+}
+
+.small-text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #71717a;
 }
 
 /* Shared Apple-style controls: one primary action, hairline borders, no shadows, no gradients. */
@@ -39,7 +102,17 @@ body {
   font-size: 17px;
   font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.01em;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+  background-color: #5d3ef2;
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
 }
 
 .btn-primary:disabled {
@@ -60,7 +133,14 @@ body {
   font-size: 17px;
   font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.01em;
   cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #d9d4ea;
+  background-color: #f5f3ff;
 }
 
 .field {
@@ -69,51 +149,39 @@ body {
   border-radius: 14px;
   border: 1px solid #ebe9f2;
   background-color: #ffffff;
-  padding: 0 16px;
+  padding: 0 18px;
   font-size: 17px;
   line-height: 1.4;
   color: #131022;
   outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field:focus {
   border-color: #6b4dff;
   background-color: #f5f3ff;
+  box-shadow: 0 0 0 4px rgba(107, 77, 255, 0.12);
 }
 
 .field::placeholder {
-  color: #71717a;
+  color: #a8a3b8;
 }
 
 textarea.field {
   height: auto;
-  min-height: 168px;
-  padding: 16px;
+  min-height: 180px;
+  padding: 18px;
   resize: none;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .label {
   display: block;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1.4;
-  color: #131022;
-  margin-bottom: 8px;
-}
-
-.page-title {
-  font-size: 34px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 700;
-  color: #131022;
-}
-
-.section-title {
-  font-size: 22px;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  font-weight: 700;
-  color: #131022;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #71717a;
+  margin-bottom: 10px;
 }

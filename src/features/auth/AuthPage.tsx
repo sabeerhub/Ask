@@ -63,28 +63,30 @@ export default function AuthPage() {
 
   if (!isConfigured()) {
     return (
-      <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-        <h1 className="page-title">Sign in</h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-grey">
-          Ask is not set up yet. The site owner needs to add the Firebase
-          details before anyone can sign in.
+      <main className="mx-auto max-w-[480px] px-6 py-20 sm:py-28">
+        <p className="eyebrow">Sign in</p>
+        <h1 className="page-title mt-5">Ask is not ready yet</h1>
+        <p className="lead mt-5">
+          The site owner needs to add the Firebase details before anyone can
+          sign in.
         </p>
       </main>
     )
   }
 
   return (
-    <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-      <h1 className="page-title">
+    <main className="mx-auto max-w-[480px] px-6 py-20 sm:py-28">
+      <p className="eyebrow">{mode === 'signup' ? 'Get started' : 'Welcome back'}</p>
+      <h1 className="page-title mt-5">
         {mode === 'signup' ? 'Create your account' : 'Welcome back'}
       </h1>
-      <p className="mt-4 text-[17px] leading-relaxed text-grey">
+      <p className="lead mt-5">
         {mode === 'signup'
           ? 'One email and one password. Then pick your username.'
           : 'Sign in to open your inbox.'}
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+      <form onSubmit={handleSubmit} className="mt-12 space-y-8">
         <div>
           <label className="label" htmlFor="email">
             Email
@@ -117,7 +119,7 @@ export default function AuthPage() {
         </div>
 
         {error !== null && (
-          <p role="alert" className="text-[15px] text-red-700">
+          <p role="alert" className="text-[15px] leading-relaxed text-red-700">
             {error}
           </p>
         )}
@@ -133,7 +135,7 @@ export default function AuthPage() {
           setMode(mode === 'signup' ? 'signin' : 'signup')
           setError(null)
         }}
-        className="mt-8 w-full text-center text-[17px] font-medium text-violet"
+        className="mt-10 w-full text-center text-[17px] font-medium text-violet"
       >
         {mode === 'signup'
           ? 'Already have an account? Sign in'

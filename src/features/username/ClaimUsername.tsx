@@ -43,14 +43,15 @@ export default function ClaimUsernamePage({ userId }: ClaimUsernameProps) {
   const preview = normalizeUsername(username)
 
   return (
-    <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
-      <h1 className="page-title">Pick your username</h1>
-      <p className="mt-4 text-[17px] leading-relaxed text-grey">
+    <main className="mx-auto max-w-[480px] px-6 py-20 sm:py-28">
+      <p className="eyebrow">Your link</p>
+      <h1 className="page-title mt-5">Pick your username</h1>
+      <p className="lead mt-5">
         This is the name in your link. Use 3 to 20 letters, numbers, or
         underscore. You cannot change it later in this version.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+      <form onSubmit={handleSubmit} className="mt-12 space-y-8">
         <div>
           <label className="label" htmlFor="username">
             Username
@@ -66,7 +67,7 @@ export default function ClaimUsernamePage({ userId }: ClaimUsernameProps) {
             placeholder="yourname"
           />
           {preview.length > 0 && isValidUsername(preview) && (
-            <p className="mt-3 text-[15px] text-grey">
+            <p className="mt-4 text-[17px] font-medium tracking-tight text-violet">
               Your link will be /u/{preview}
             </p>
           )}
