@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { isAbusive } from '../../lib/badWords'
 import { recordSend, secondsUntilNextSend } from '../../lib/rateLimit'
 import { createMessage, getProfileByUsername, isConfigured } from '../../lib/firebase'
+import { PrimaryButton } from '../../components/AskButton'
 
 const MAX_CHARS = 500
 
@@ -120,9 +121,11 @@ export default function SendPage({ username }: SendPageProps) {
         <p className="mt-4 text-[17px] leading-relaxed text-grey">
           Check the spelling of the username, or ask the person for a fresh link.
         </p>
-        <a href="/" className="btn-primary mt-10">
-          Create your own link
-        </a>
+        <div className="mt-10">
+          <PrimaryButton type="button" onClick={() => window.location.assign('/')}>
+            Create your own link
+          </PrimaryButton>
+        </div>
       </main>
     )
   }
@@ -135,9 +138,11 @@ export default function SendPage({ username }: SendPageProps) {
           Your message was sent anonymously. {username} will see it in their
           inbox.
         </p>
-        <a href="/" className="btn-primary mt-10">
-          Create your own link
-        </a>
+        <div className="mt-10">
+          <PrimaryButton type="button" onClick={() => window.location.assign('/')}>
+            Create your own link
+          </PrimaryButton>
+        </div>
         {cooldown > 0 && (
           <p className="mt-6 text-[15px] text-grey">
             You can send another message in 30 seconds.
@@ -180,9 +185,9 @@ export default function SendPage({ username }: SendPageProps) {
           </p>
         )}
 
-        <button type="submit" disabled={busy} className="btn-primary">
+        <PrimaryButton type="submit" disabled={busy}>
           {busy ? 'Sending' : 'Send anonymously'}
-        </button>
+        </PrimaryButton>
         <p className="text-center text-[15px] text-grey">
           One message every 30 seconds. Abusive messages are blocked.
         </p>

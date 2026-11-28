@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { claimUsername, isConfigured } from '../../lib/firebase'
 import { isValidUsername, normalizeUsername, usernameError } from '../../lib/username'
+import { PrimaryButton } from '../../components/AskButton'
 
 type ClaimUsernameProps = {
   userId: string
@@ -81,9 +82,9 @@ export default function ClaimUsernamePage({ userId }: ClaimUsernameProps) {
           </p>
         )}
 
-        <button type="submit" disabled={busy} className="btn-primary">
+        <PrimaryButton type="submit" disabled={busy}>
           {busy ? 'Please wait' : 'Claim my link'}
-        </button>
+        </PrimaryButton>
       </form>
     </main>
   )
