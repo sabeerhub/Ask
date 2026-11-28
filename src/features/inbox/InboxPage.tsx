@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getSupabase, withTimeout } from '../../lib/supabase'
-import type { Message, Profile } from '../../lib/supabase'
+import {
+  deleteMessage as deleteMessageDoc,
+  getMessagesForUser,
+  getProfileById,
+  isConfigured,
+  updateMessage as updateMessageDoc,
+} from '../../lib/firebase'
+import type { Message, Profile } from '../../lib/firebase'
 import { generateShareCard } from '../../lib/shareCard'
 
 const REPLY_MAX = 500
@@ -53,32 +59,20 @@ export default function InboxPage({ userId }: InboxPageProps) {
   const [cardCopied, setCardCopied] = useState(false)
 
   const load = useCallback(async () => {
-    const supabase = getSupabase()
-    if (!supabase) {
+    if (!isConfigured()) {
+      setError('Ask is not set up yet. The site owner needs to add the Firebase details.')
       setLoading(false)
       return
     }
     try {
-      const { data: profileData, error: profileError } = await withTimeout(
-        supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
-      )
-      if (profileError || profileData === null) {
+      const profileData = await getProfileById(userId)
+      if (profileData === null) {
         setError('Could not open your inbox. Please sign in again.')
         return
       }
       setProfile(profileData)
-      const { data: messageData, error: messageError } = await withTimeout(
-        supabase
-          .from('messages')
-          .select('*')
-          .eq('profile_id', userId)
-          .order('created_at', { ascending: false }),
-      )
-      if (messageError) {
-        setError('Could not load your messages. Please try again.')
-        return
-      }
-      setMessages(messageData ?? [])
+      const messageData = await getMessagesForUser(userId)
+      setMessages(messageData)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
     } finally {
@@ -91,20 +85,14 @@ export default function InboxPage({ userId }: InboxPageProps) {
   }, [load])
 
   async function markRead(id: string) {
-    const supabase = getSupabase()
-    if (!supabase) {
-      return
-    }
     setMessages((current) =>
       current.map((message) =>
         message.id === id ? { ...message, is_read: true } : message,
       ),
     )
-    const { error: updateError } = await supabase
-      .from('messages')
-      .update({ is_read: true })
-      .eq('id', id)
-    if (updateError) {
+    try {
+      await updateMessageDoc(id, { isRead: true })
+    } catch {
       void load()
     }
   }
@@ -114,17 +102,11 @@ export default function InboxPage({ userId }: InboxPageProps) {
     if (!confirmed) {
       return
     }
-    const supabase = getSupabase()
-    if (!supabase) {
-      return
-    }
     setMessages((current) => current.filter((message) => message.id !== id))
     setSelectedId((current) => (current === id ? null : current))
-    const { error: deleteError } = await supabase
-      .from('messages')
-      .delete()
-      .eq('id', id)
-    if (deleteError) {
+    try {
+      await deleteMessageDoc(id)
+    } catch {
       setError('Could not delete that message. Please try again.')
       void load()
     }
@@ -184,21 +166,10 @@ export default function InboxPage({ userId }: InboxPageProps) {
       setReplyError(`Keep your reply under ${REPLY_MAX} characters.`)
       return
     }
-    const supabase = getSupabase()
-    if (!supabase) {
-      setReplyError('Could not save your reply. Please try again.')
-      return
-    }
     setReplyBusy(true)
     setReplyError(null)
     try {
-      const { error: updateError } = await withTimeout(
-        supabase.from('messages').update({ reply: text }).eq('id', message.id),
-      )
-      if (updateError) {
-        setReplyError('Could not save your reply. Please try again.')
-        return
-      }
+      await updateMessageDoc(message.id, { reply: text })
       setMessages((current) =>
         current.map((item) =>
           item.id === message.id ? { ...item, reply: text } : item,

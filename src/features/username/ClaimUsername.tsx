@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { getSupabase, withTimeout } from '../../lib/supabase'
+import { claimUsername, isConfigured } from '../../lib/firebase'
 import { isValidUsername, normalizeUsername, usernameError } from '../../lib/username'
 
 type ClaimUsernameProps = {
@@ -15,9 +15,8 @@ export default function ClaimUsernamePage({ userId }: ClaimUsernameProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
-    const supabase = getSupabase()
-    if (!supabase) {
-      setError('Ask is not set up yet. The site owner needs to add the Supabase details.')
+    if (!isConfigured()) {
+      setError('Ask is not set up yet. The site owner needs to add the Firebase details.')
       return
     }
     const value = normalizeUsername(username)
@@ -28,31 +27,14 @@ export default function ClaimUsernamePage({ userId }: ClaimUsernameProps) {
     }
     setBusy(true)
     try {
-      const { data: existing, error: lookupError } = await withTimeout(
-        supabase.from('profiles').select('username').eq('username', value).maybeSingle(),
-      )
-      if (lookupError) {
-        setError('Could not check that username. Please try again.')
-        return
-      }
-      if (existing !== null) {
-        setError('That username is already taken. Try another one.')
-        return
-      }
-      const { error: insertError } = await withTimeout(
-        supabase.from('profiles').insert({ id: userId, username: value }),
-      )
-      if (insertError) {
-        setError(
-          insertError.code === '23505'
-            ? 'That username is already taken. Try another one.'
-            : 'Could not save that username. Please try again.',
-        )
-        return
-      }
+      await claimUsername(userId, value)
       window.location.assign('/inbox')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+      setError(
+        err instanceof Error && err.message === 'taken'
+          ? 'That username is already taken. Try another one.'
+          : 'Could not save that username. Please try again.',
+      )
     } finally {
       setBusy(false)
     }

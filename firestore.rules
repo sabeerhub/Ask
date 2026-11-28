@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// Ask Firestore Security Rules.
+// Paste this whole file into Firebase Console > Firestore Database > Rules,
+// then press Publish.
+//
+// profiles: one document per user, document id = the user's Firebase Auth uid.
+//   Anyone can read a profile, so a public link page can find the owner by
+//   username. Only the owner can create their own profile, and no one can
+//   change or delete a profile in v1.
+// messages: one document per anonymous message.
+//   Anyone can create a message, no login needed to send. The sender is
+//   never stored. Only the owner can read, reply to, mark read, or delete
+//   their own messages. No one else can read messages.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /profiles/{userId} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['username', 'createdAt'])
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3
+        && request.resource.data.username.size() <= 20
+        && request.resource.data.createdAt is timestamp;
+
+      allow update, delete: if false;
+    }
+
+    match /messages/{messageId} {
+      allow create: if request.resource.data.keys().hasOnly(['profileId', 'username', 'body', 'reply', 'isRead', 'createdAt'])
+        && request.resource.data.profileId is string
+        && request.resource.data.username is string
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 1
+        && request.resource.data.body.size() <= 500
+        && request.resource.data.reply == null
+        && request.resource.data.isRead == false
+        && request.resource.data.createdAt is timestamp;
+
+      allow read: if request.auth != null
+        && request.auth.uid == resource.data.profileId;
+
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.profileId
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(['reply', 'isRead'])
+        && (request.resource.data.reply == null
+          || (request.resource.data.reply is string
+            && request.resource.data.reply.size() <= 500))
+        && request.resource.data.isRead is bool
+        && request.resource.data.profileId == resource.data.profileId
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.body == resource.data.body
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if request.auth != null
+        && request.auth.uid == resource.data.profileId;
+    }
+  }
+}

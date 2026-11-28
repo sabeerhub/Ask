@@ -1,39 +1,32 @@
 import { useEffect, useState } from 'react'
-import type { User } from '@supabase/supabase-js'
+import type { User } from 'firebase/auth'
 import Header from './components/Header'
 import AuthPage from './features/auth/AuthPage'
 import HomePage from './features/home/HomePage'
 import InboxPage from './features/inbox/InboxPage'
 import SendPage from './features/send/SendPage'
 import ClaimUsernamePage from './features/username/ClaimUsername'
-import { getSupabase } from './lib/supabase'
+import { onAuthChange, signOutUser } from './lib/firebase'
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
   const [authChecked, setAuthChecked] = useState(false)
 
   useEffect(() => {
-    const supabase = getSupabase()
-    if (!supabase) {
+    const unsubscribe = onAuthChange((currentUser) => {
+      setUser(currentUser)
       setAuthChecked(true)
-      return
-    }
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null)
-      setAuthChecked(true)
-    })
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
     })
     return () => {
-      listener.subscription.unsubscribe()
+      unsubscribe()
     }
   }, [])
 
   async function handleSignOut() {
-    const supabase = getSupabase()
-    if (supabase) {
-      await supabase.auth.signOut()
+    try {
+      await signOutUser()
+    } catch {
+      // Signing out is best effort. Go home either way.
     }
     window.location.assign('/')
   }
@@ -44,9 +37,9 @@ export default function App() {
   if (path === '/auth') {
     page = <AuthPage />
   } else if (path === '/claim') {
-    page = user ? <ClaimUsernamePage userId={user.id} /> : <AuthPage />
+    page = user ? <ClaimUsernamePage userId={user.uid} /> : <AuthPage />
   } else if (path === '/inbox') {
-    page = user ? <InboxPage userId={user.id} /> : <AuthPage />
+    page = user ? <InboxPage userId={user.uid} /> : <AuthPage />
   } else if (path.startsWith('/u/')) {
     const username = decodeURIComponent(path.slice(3).split('/')[0] ?? '').toLowerCase()
     page = username ? <SendPage username={username} /> : <HomePage />

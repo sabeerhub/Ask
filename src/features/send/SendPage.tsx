@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { isAbusive } from '../../lib/badWords'
 import { recordSend, secondsUntilNextSend } from '../../lib/rateLimit'
-import { getSupabase, isConfigured, withTimeout } from '../../lib/supabase'
+import { createMessage, getProfileByUsername, isConfigured } from '../../lib/firebase'
 
 const MAX_CHARS = 500
 
@@ -23,26 +23,19 @@ export default function SendPage({ username }: SendPageProps) {
   useEffect(() => {
     let cancelled = false
     async function loadProfile() {
-      const supabase = getSupabase()
-      if (!supabase) {
+      if (!isConfigured()) {
         setLoading(false)
         return
       }
       try {
-        const { data, error: fetchError } = await withTimeout(
-          supabase
-            .from('profiles')
-            .select('id')
-            .eq('username', username)
-            .maybeSingle(),
-        )
+        const profile = await getProfileByUsername(username)
         if (cancelled) {
           return
         }
-        if (fetchError || data === null) {
+        if (profile === null) {
           setNotFound(true)
         } else {
-          setProfileId(data.id)
+          setProfileId(profile.id)
         }
       } catch {
         if (!cancelled) {
@@ -64,8 +57,7 @@ export default function SendPage({ username }: SendPageProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError(null)
-    const supabase = getSupabase()
-    if (!supabase || profileId === null) {
+    if (!isConfigured() || profileId === null) {
       setError('Could not send right now. Please try again later.')
       return
     }
@@ -90,13 +82,7 @@ export default function SendPage({ username }: SendPageProps) {
     }
     setBusy(true)
     try {
-      const { error: insertError } = await withTimeout(
-        supabase.from('messages').insert({ body: text, profile_id: profileId }),
-      )
-      if (insertError) {
-        setError('Could not send your message. Please try again.')
-        return
-      }
+      await createMessage(profileId, username, text)
       recordSend()
       setSent(true)
       setBody('')
@@ -112,7 +98,7 @@ export default function SendPage({ username }: SendPageProps) {
       <main className="mx-auto max-w-[480px] px-6 py-16 sm:py-24">
         <h1 className="page-title">Ask</h1>
         <p className="mt-4 text-[17px] leading-relaxed text-grey">
-          Ask is not set up yet. The site owner needs to add the Supabase
+          Ask is not set up yet. The site owner needs to add the Firebase
           details before anyone can send a message.
         </p>
       </main>

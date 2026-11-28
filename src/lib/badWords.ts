@@ -1,7 +1,7 @@
 /**
  * Small first-pass block list for obvious abuse. This is a client-side
  * courtesy check only: it must never be the only defence. Server-side
- * filtering (a Supabase Edge Function or a database check) is a v2 gap,
+ * filtering (a Firebase Cloud Function or a Firestore Rules check) is a v2 gap,
  * see README.md.
  */
 const BLOCKED_WORDS = [
