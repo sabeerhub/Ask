@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="Ask colour palette">
+  <rect width="1200" height="700" fill="#FFFFFF"/>
+  <text x="80" y="110" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="800" fill="#131022">Ask Palette</text>
+  <text x="80" y="155" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#71717A">Flat colours only. No gradients.</text>
+
+  <rect x="80" y="200" width="200" height="140" rx="24" fill="#6B4DFF"/>
+  <text x="80" y="390" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#131022">Ask Violet</text>
+  <text x="80" y="430" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#71717A">#6B4DFF</text>
+
+  <rect x="320" y="200" width="200" height="140" rx="24" fill="#131022"/>
+  <text x="320" y="390" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#131022">Ink</text>
+  <text x="320" y="430" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#71717A">#131022</text>
+
+  <rect x="560" y="200" width="200" height="140" rx="24" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="2"/>
+  <text x="560" y="390" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#131022">White</text>
+  <text x="560" y="430" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#71717A">#FFFFFF</text>
+
+  <rect x="800" y="200" width="200" height="140" rx="24" fill="#F5F3FF" stroke="#E5E5EA" stroke-width="2"/>
+  <text x="800" y="390" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#131022">Cloud</text>
+  <text x="800" y="430" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#71717A">#F5F3FF</text>
+
+  <rect x="80" y="480" width="200" height="140" rx="24" fill="#71717A"/>
+  <text x="80" y="670" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#131022">Grey</text>
+  <text x="300" y="670" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#71717A">#71717A — small text only</text>
+</svg>
