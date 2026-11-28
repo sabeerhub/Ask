@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { isConfigured, signIn, signUp } from '../../lib/firebase'
-import { PrimaryButton } from '../../components/AskButton'
 
 type Mode = 'signin' | 'signup'
 
@@ -123,9 +122,9 @@ export default function AuthPage() {
           </p>
         )}
 
-        <PrimaryButton type="submit" disabled={busy}>
+        <button type="submit" disabled={busy} className="btn-primary">
           {busy ? 'Please wait' : mode === 'signup' ? 'Create account' : 'Sign in'}
-        </PrimaryButton>
+        </button>
       </form>
 
       <button

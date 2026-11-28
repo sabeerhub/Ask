@@ -8,7 +8,6 @@ import {
 } from '../../lib/firebase'
 import type { Message, Profile } from '../../lib/firebase'
 import { generateShareCard } from '../../lib/shareCard'
-import { GlassButton, PrimaryButton } from '../../components/AskButton'
 
 const REPLY_MAX = 500
 
@@ -269,11 +268,9 @@ export default function InboxPage({ userId }: InboxPageProps) {
         <p className="mt-4 text-[17px] leading-relaxed text-grey">
           You need a username before you can open your inbox.
         </p>
-        <div className="mt-10">
-          <PrimaryButton type="button" onClick={() => window.location.assign('/claim')}>
-            Pick my username
-          </PrimaryButton>
-        </div>
+        <a href="/claim" className="btn-primary mt-10">
+          Pick my username
+        </a>
       </main>
     )
   }
@@ -344,15 +341,14 @@ export default function InboxPage({ userId }: InboxPageProps) {
                   {replyError}
                 </p>
               )}
-              <div className="mt-6">
-                <PrimaryButton
-                  type="button"
-                  disabled={replyBusy}
-                  onClick={() => void saveReply(selected)}
-                >
-                  {replyBusy ? 'Sending' : 'Send reply'}
-                </PrimaryButton>
-              </div>
+              <button
+                type="button"
+                disabled={replyBusy}
+                onClick={() => void saveReply(selected)}
+                className="btn-primary mt-6"
+              >
+                {replyBusy ? 'Sending' : 'Send reply'}
+              </button>
               {selected.reply !== null && (
                 <button
                   type="button"
@@ -390,11 +386,13 @@ export default function InboxPage({ userId }: InboxPageProps) {
               Share your reply as a card.
             </p>
             {!shareOpen ? (
-              <div className="mt-8">
-                <PrimaryButton type="button" onClick={() => setShareOpen(true)}>
-                  Share
-                </PrimaryButton>
-              </div>
+              <button
+                type="button"
+                onClick={() => setShareOpen(true)}
+                className="btn-primary mt-8"
+              >
+                Share
+              </button>
             ) : (
               <>
                 <div className="mt-8">
@@ -431,16 +429,20 @@ export default function InboxPage({ userId }: InboxPageProps) {
                     <p className="mt-6 text-[15px] leading-relaxed text-grey">
                       {shareNote(shareTarget)}
                     </p>
-                    <div className="mt-6">
-                      <PrimaryButton type="button" onClick={downloadCard}>
-                        Download PNG
-                      </PrimaryButton>
-                    </div>
-                    <div className="mt-3">
-                      <GlassButton type="button" onClick={() => void shareCardFile()}>
-                        Share
-                      </GlassButton>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={downloadCard}
+                      className="btn-primary mt-6"
+                    >
+                      Download PNG
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void shareCardFile()}
+                      className="btn-secondary mt-3"
+                    >
+                      Share
+                    </button>
                     <button
                       type="button"
                       onClick={() => void copyCardLink()}
@@ -470,11 +472,13 @@ export default function InboxPage({ userId }: InboxPageProps) {
       <section className="mt-12 border-t border-line pt-10">
         <h2 className="section-title">Your link</h2>
         <p className="mt-4 break-all text-[17px] font-medium text-violet">{link}</p>
-        <div className="mt-6">
-          <PrimaryButton type="button" onClick={() => void copyLink()}>
-            {copied ? 'Copied' : 'Copy my link'}
-          </PrimaryButton>
-        </div>
+        <button
+          type="button"
+          onClick={() => void copyLink()}
+          className="btn-primary mt-6"
+        >
+          {copied ? 'Copied' : 'Copy my link'}
+        </button>
         <div className="mt-4">
           <a
             href={whatsappUrl}

@@ -1,5 +1,3 @@
-import { PrimaryButton } from '../../components/AskButton'
-
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-[720px] px-6 py-20 sm:py-28">
@@ -10,10 +8,10 @@ export default function HomePage() {
         Ask gives you one link. Share it anywhere. People can send you honest
         questions without showing who they are, and only you can read them.
       </p>
-      <div className="mt-10 sm:max-w-[320px]">
-        <PrimaryButton type="button" onClick={() => window.location.assign('/auth')}>
+      <div className="mt-10">
+        <a href="/auth" className="btn-primary sm:w-auto sm:px-10">
           Create your link
-        </PrimaryButton>
+        </a>
         <a
           href="#how"
           className="mt-6 block text-center text-[17px] font-medium text-violet sm:text-left"
